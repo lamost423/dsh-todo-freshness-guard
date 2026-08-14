@@ -1,8 +1,16 @@
-# dsh-todo-freshness-guard
+# DSH Todo Freshness Guard｜DSH 待办新鲜度守卫
 
 [English](README.md) | 简体中文
 
-这是一个仓库外的 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Guard，用于避免 Agent 在长任务中长期不更新未完成的 `todo_write` 列表。
+**解决的问题：**Agent 在长任务中可能持续调用工具，却不更新未完成的 `todo_write` 列表，导致用户看到的计划与真实执行状态脱节。
+
+**最痛的问题：**Agent 明明还在运行，用户看到的却是过期状态——已完成事项仍显示未完成，新阻塞没有记录，下一步也无法判断。任务越长，进度越不可信。
+
+**如何解决：**这是一个仓库外的 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Guard。它先提醒模型重新同步完整 Todo 列表；列表继续过期时，再阻止普通工具调用。`todo_write` 与外层 `run_code` 恢复通道始终可用。
+
+**Problem it solves:** During long agent turns, the model may keep calling tools without updating its unfinished `todo_write` list. The visible plan then stops matching the work actually being done.
+
+**Most painful failure:** The agent is still active, but the user is looking at stale status—completed work still appears pending, new blockers are missing, and the next step is unclear. This removes progress visibility exactly when a long task needs it most.
 
 ## 行为
 
