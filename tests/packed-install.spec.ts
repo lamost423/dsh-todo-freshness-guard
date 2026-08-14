@@ -73,10 +73,14 @@ describe('published Bundle contract', () => {
     const archive = join(packRoot, archiveName)
     const environment = { ...process.env, DSH_HOME: dshHome }
 
-    await execFile(process.execPath, [DSH_CLI, 'plugin', '--profile', 'web', 'add', archive], {
+    const { stderr: installDiagnostics } = await execFile(process.execPath, [
+      DSH_CLI, 'plugin', '--profile', 'web', 'add', archive,
+    ], {
       cwd: PROJECT_ROOT,
       env: environment,
     })
+    expect(installDiagnostics).not.toContain('Issues with peer dependencies')
+    expect(installDiagnostics).not.toContain('missing peer')
     const { stdout: dumped } = await execFile(process.execPath, [DSH_CLI, '--profile', 'web', '--dump-config'], {
       cwd: PROJECT_ROOT,
       env: environment,
