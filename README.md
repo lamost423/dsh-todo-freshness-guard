@@ -12,6 +12,8 @@ English | [简体中文](README.zh-CN.md)
 
 **最痛的问题：**Agent 明明还在运行，用户看到的却是过期状态——已完成事项仍显示未完成，新阻塞没有记录，下一步也无法判断。任务越长，进度越不可信。
 
+![DSH Todo Freshness Guard keeps long-running task progress visible](assets/progress-stays-visible.png)
+
 ## Behavior
 
 After a successful `todo_write` contains unfinished items, the Guard counts non-bookkeeping tool attempts for that Session:

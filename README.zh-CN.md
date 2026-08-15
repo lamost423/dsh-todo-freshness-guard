@@ -12,6 +12,8 @@
 
 **Most painful failure:** The agent is still active, but the user is looking at stale status—completed work still appears pending, new blockers are missing, and the next step is unclear. This removes progress visibility exactly when a long task needs it most.
 
+![DSH 待办新鲜度守卫让长任务进度始终可见](assets/progress-stays-visible.png)
+
 ## 行为
 
 一次成功的 `todo_write` 包含未完成事项后，Guard 会按 Session 统计非记账类工具调用：
