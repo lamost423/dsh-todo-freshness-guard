@@ -1,6 +1,6 @@
 {
   "name": "dsh-todo-freshness-guard",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Remind and block stale tool work until todo_write is reconciled in DeepSeek Harness",
   "keywords": ["deepseek", "deepseek-harness", "dsh", "dsh-plugin", "todo", "guard", "agent"],
   "type": "module",

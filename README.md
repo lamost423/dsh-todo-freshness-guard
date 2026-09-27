@@ -29,7 +29,7 @@ This plugin fixes stale `todo_write` state. It does not replace or patch the fil
 
 ## Compatibility
 
-- DeepSeek Harness: `0.1.0-rc.6`
+- DeepSeek Harness: `0.1.0-rc.6` through `0.1.7-rc.2` (Session formats 0–4)
 - Node.js: `^22.19.0 || >=24.0.0`
 - Package status: community preview
 
@@ -39,7 +39,7 @@ Install the compatible DSH CLI, then add the release archive to the profile that
 
 ```sh
 npm install --global @deepseek-ai/dsh@0.1.0-rc.6
-dsh plugin --profile web add https://github.com/lamost423/dsh-todo-freshness-guard/releases/download/v0.1.1/dsh-todo-freshness-guard-0.1.1.tgz
+dsh plugin --profile web add https://github.com/lamost423/dsh-todo-freshness-guard/releases/download/v0.1.2/dsh-todo-freshness-guard-0.1.2.tgz
 dsh web
 ```
 
@@ -81,7 +81,7 @@ pnpm check
 pnpm pack --pack-destination /tmp
 ```
 
-The test suite covers the native and Code Mode policies, concurrent resets, Loader composition, the packed Bundle contract, and an actual Web startup through official DSH `0.1.0-rc.6`.
+The test suite covers the native and Code Mode policies, concurrent resets, Loader composition, reminder attribution under Session format 4, the packed Bundle contract, and an actual Web startup through official DSH `0.1.0-rc.6`.
 
 ## License
 

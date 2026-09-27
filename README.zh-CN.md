@@ -29,7 +29,7 @@
 
 ## 兼容范围
 
-- DeepSeek Harness：`0.1.0-rc.6`
+- DeepSeek Harness：`0.1.0-rc.6` 至 `0.1.7-rc.2`（会话格式 0–4）
 - Node.js：`^22.19.0 || >=24.0.0`
 - 当前状态：社区预览版
 
@@ -39,7 +39,7 @@
 
 ```sh
 npm install --global @deepseek-ai/dsh@0.1.0-rc.6
-dsh plugin --profile web add https://github.com/lamost423/dsh-todo-freshness-guard/releases/download/v0.1.1/dsh-todo-freshness-guard-0.1.1.tgz
+dsh plugin --profile web add https://github.com/lamost423/dsh-todo-freshness-guard/releases/download/v0.1.2/dsh-todo-freshness-guard-0.1.2.tgz
 dsh web
 ```
 
@@ -81,7 +81,7 @@ pnpm check
 pnpm pack --pack-destination /tmp
 ```
 
-测试覆盖原生模式、Code Mode、并发重置、Loader 组合、发布压缩包 Bundle 契约，以及通过官方 DSH `0.1.0-rc.6` 完成真实 Web 启动。
+测试覆盖原生模式、Code Mode、并发重置、Loader 组合、会话格式 4 下的提醒来源、发布压缩包 Bundle 契约，以及通过官方 DSH `0.1.0-rc.6` 完成真实 Web 启动。
 
 ## 许可证
 

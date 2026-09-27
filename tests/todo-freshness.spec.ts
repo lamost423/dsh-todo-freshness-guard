@@ -107,6 +107,7 @@ describe('native todo freshness enforcement', () => {
         + 'Reconcile the complete task list now: mark finished items completed, mark every active item in_progress, '
         + 'and call todo_write before continuing.',
     }])
+    // The pinned rc.6 packages write Session format 0, which keeps the shared plugin wrapper.
     expect(reminders[0]?.data.source).toEqual({
       kind: 'plugin', plugin: 'todo-freshness-guard', form: 'notice', summary: 'Todo status stale after 2 calls',
     })
