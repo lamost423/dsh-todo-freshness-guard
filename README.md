@@ -38,7 +38,7 @@ This plugin fixes stale `todo_write` state. It does not replace or patch the fil
 Install the compatible DSH CLI, then add the release archive to the profile that should enforce the Guard:
 
 ```sh
-npm install --global @deepseek-ai/dsh@0.1.0-rc.6
+npm install --global @deepseek-ai/dsh@0.1.7-rc.2
 dsh plugin --profile web add https://github.com/lamost423/dsh-todo-freshness-guard/releases/download/v0.1.2/dsh-todo-freshness-guard-0.1.2.tgz
 dsh web
 ```
@@ -74,6 +74,10 @@ Remove it with:
 dsh plugin --profile web remove dsh-todo-freshness-guard
 ```
 
+## Upgrading from v0.1.1
+
+On DSH 0.1.7, v0.1.1 fails the turn with `format v4 message requires a producer-owned source kind` as soon as its reminder fires, and every later turn of that Session fails the same way. Add the v0.1.2 archive with the install command above, which replaces v0.1.1, then restart `dsh web`: a running Host keeps the old code until it restarts. The affected Session opens again, with the failed turn marked as interrupted; the part of that turn that was never saved, and anything sent in the Session before the restart, cannot be recovered.
+
 ## Verify
 
 ```sh
@@ -81,7 +85,7 @@ pnpm check
 pnpm pack --pack-destination /tmp
 ```
 
-The test suite covers the native and Code Mode policies, concurrent resets, Loader composition, reminder attribution under Session format 4, the packed Bundle contract, and an actual Web startup through official DSH `0.1.0-rc.6`.
+The test suite covers the native and Code Mode policies, concurrent resets, todo recovery through each Host's Session log reader, Loader composition, reminder attribution under Session format 4, the packed Bundle contract, and an actual Web startup through official DSH `0.1.0-rc.6`.
 
 ## License
 

@@ -38,7 +38,7 @@
 先安装兼容版本的 DSH CLI，再把 Release 压缩包添加到需要启用 Guard 的 Profile：
 
 ```sh
-npm install --global @deepseek-ai/dsh@0.1.0-rc.6
+npm install --global @deepseek-ai/dsh@0.1.7-rc.2
 dsh plugin --profile web add https://github.com/lamost423/dsh-todo-freshness-guard/releases/download/v0.1.2/dsh-todo-freshness-guard-0.1.2.tgz
 dsh web
 ```
@@ -74,6 +74,10 @@ dsh web
 dsh plugin --profile web remove dsh-todo-freshness-guard
 ```
 
+## 从 v0.1.1 升级
+
+在 DSH 0.1.7 上，v0.1.1 的提醒一触发，这一轮就会以 `format v4 message requires a producer-owned source kind` 失败，而且该会话之后每一轮都会同样失败。用上面的安装命令添加 v0.1.2 的压缩包（会替换掉 v0.1.1），然后重启 `dsh web`：正在运行的宿主在重启前一直使用旧代码。受影响的会话可以重新打开，出错那一轮会标记为中断；那一轮没来得及保存的部分，以及重启前在该会话里发出的内容，都无法找回。
+
 ## 验证
 
 ```sh
@@ -81,7 +85,7 @@ pnpm check
 pnpm pack --pack-destination /tmp
 ```
 
-测试覆盖原生模式、Code Mode、并发重置、Loader 组合、会话格式 4 下的提醒来源、发布压缩包 Bundle 契约，以及通过官方 DSH `0.1.0-rc.6` 完成真实 Web 启动。
+测试覆盖原生模式、Code Mode、并发重置、按各版本宿主的会话日志读取方式补读待办、Loader 组合、会话格式 4 下的提醒来源、发布压缩包 Bundle 契约，以及通过官方 DSH `0.1.0-rc.6` 完成真实 Web 启动。
 
 ## 许可证
 
