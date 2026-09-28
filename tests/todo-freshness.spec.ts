@@ -43,6 +43,22 @@ function pluginMessages(agent: Agent): Extract<SessionEvent, { type: 'user/messa
     event.type === 'user/message' && event.data.source.kind === 'plugin')
 }
 
+/**
+ * Re-expose an rc.6 agent's Session the way later Hosts do: `snapshotEvents()`
+ * without the `events` getter (Host 0.1.2-alpha.4 and later), or neither reader.
+ */
+function withSessionReader(agent: Agent, reader: 'snapshot' | 'none'): Agent {
+  const session = new Proxy(agent.session, {
+    get(target, key) {
+      if (key === 'events') return undefined
+      if (key === 'snapshotEvents') return reader === 'snapshot' ? () => target.events : undefined
+      const value: unknown = Reflect.get(target, key, target)
+      return typeof value === 'function' ? value.bind(target) : value
+    },
+  })
+  return new Proxy(agent, { get: (target, key) => key === 'session' ? session : Reflect.get(target, key, target) })
+}
+
 function resultText(event: Extract<SessionEvent, { type: 'tool/result' }>): string {
   return event.data.message.content
     .flatMap(block => block.type === 'tool-result' ? block.content : [])
@@ -224,6 +240,44 @@ describe('direct tool pipeline edge cases', () => {
 
     expect(blocked.isError).toBe(true)
     expect(calls).toEqual(['direct', 'active-1', 'active-2', 'reset', 'empty'])
+  })
+
+  it('hydrates through snapshotEvents() on Hosts without the events getter', async () => {
+    const { ctx, guard, calls } = await harness({ reminderAfterCalls: 1, blockAfterCalls: 2 })
+    await guard.dispose()
+    const owner = ctx.agentLoop.create(SessionId('hydrate-snapshot'), { provider: 'mock', model: 'mock' })
+    owner.session.append('todo/write', { todos: ACTIVE_TODOS })
+    const agent = withSessionReader(owner, 'snapshot')
+    await ctx.plugin(TodoFreshness, { reminderAfterCalls: 1, blockAfterCalls: 2 })
+    const signal = new AbortController().signal
+
+    await ctx.tools.execute({ signal, callId: CallId('snapshot-1'), name: 'probe', arguments: { label: 'snapshot-1' }, agent })
+    await ctx.tools.execute({ signal, callId: CallId('snapshot-2'), name: 'probe', arguments: { label: 'snapshot-2' }, agent })
+    const blocked = await ctx.tools.execute({
+      signal, callId: CallId('snapshot-3'), name: 'probe', arguments: { label: 'snapshot-blocked' }, agent,
+    })
+
+    expect(blocked.isError).toBe(true)
+    expect(calls).toEqual(['snapshot-1', 'snapshot-2'])
+  })
+
+  it('leaves enforcement off instead of failing calls when the Host exposes no Session log reader', async () => {
+    const { ctx, guard, calls } = await harness({ reminderAfterCalls: 1, blockAfterCalls: 2 })
+    await guard.dispose()
+    const owner = ctx.agentLoop.create(SessionId('hydrate-unreadable'), { provider: 'mock', model: 'mock' })
+    owner.session.append('todo/write', { todos: ACTIVE_TODOS })
+    const agent = withSessionReader(owner, 'none')
+    await ctx.plugin(TodoFreshness, { reminderAfterCalls: 1, blockAfterCalls: 2 })
+    const signal = new AbortController().signal
+
+    const failures: boolean[] = []
+    for (const label of ['none-1', 'none-2', 'none-3']) {
+      const result = await ctx.tools.execute({ signal, callId: CallId(label), name: 'probe', arguments: { label }, agent })
+      failures.push(result.isError)
+    }
+
+    expect(failures).toEqual([false, false, false])
+    expect(calls).toEqual(['none-1', 'none-2', 'none-3'])
   })
 
   it('drops a stale reminder reservation after concurrent todo refresh', async () => {
