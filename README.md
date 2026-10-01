@@ -76,7 +76,7 @@ dsh plugin --profile web remove dsh-todo-freshness-guard
 
 ## Upgrading from v0.1.1
 
-On DSH 0.1.7, v0.1.1 fails the turn with `format v4 message requires a producer-owned source kind` as soon as its reminder fires, and every later turn of that Session fails the same way. Add the v0.1.2 archive with the install command above, which replaces v0.1.1, then restart `dsh web`: a running Host keeps the old code until it restarts. The affected Session opens again, with the failed turn marked as interrupted; the part of that turn that was never saved, and anything sent in the Session before the restart, cannot be recovered.
+On DSH 0.1.7, v0.1.1 fails the turn with `format v4 message requires a producer-owned source kind` as soon as its reminder fires, and every later turn of that Session fails the same way. Add the v0.1.2 archive with the install command above, which replaces v0.1.1, then restart `dsh web`: a running Host keeps the old code until it restarts. The affected Session opens again, with the failed turn marked as interrupted; the part of that turn that was never saved, and anything sent in that Session between the failure and the restart, cannot be recovered.
 
 ## Verify
 

@@ -76,7 +76,7 @@ dsh plugin --profile web remove dsh-todo-freshness-guard
 
 ## 从 v0.1.1 升级
 
-在 DSH 0.1.7 上，v0.1.1 的提醒一触发，这一轮就会以 `format v4 message requires a producer-owned source kind` 失败，而且该会话之后每一轮都会同样失败。用上面的安装命令添加 v0.1.2 的压缩包（会替换掉 v0.1.1），然后重启 `dsh web`：正在运行的宿主在重启前一直使用旧代码。受影响的会话可以重新打开，出错那一轮会标记为中断；那一轮没来得及保存的部分，以及重启前在该会话里发出的内容，都无法找回。
+在 DSH 0.1.7 上，v0.1.1 的提醒一触发，这一轮就会以 `format v4 message requires a producer-owned source kind` 失败，而且该会话之后每一轮都会同样失败。用上面的安装命令添加 v0.1.2 的压缩包（会替换掉 v0.1.1），然后重启 `dsh web`：正在运行的宿主在重启前一直使用旧代码。受影响的会话可以重新打开，出错那一轮会标记为中断；那一轮没来得及保存的部分，以及出错之后到重启之前在该会话里发出的内容，都无法找回。
 
 ## 验证
 
